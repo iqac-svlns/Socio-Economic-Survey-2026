@@ -1,0 +1,3583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Socio-Economic Survey 2026 - SVLNS GDC Bheemunipatnam</title>
+  <style>
+    :root {
+      --purple: #673ab7;
+      --purple-dark: #512da8;
+      --bg: #f0ebf8;
+      --card: #ffffff;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+      --danger: #d93025;
+      --success: #188038;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 12px 56px;
+    }
+
+    .form-header {
+      background: var(--card);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-top: 12px solid var(--purple);
+      padding: 24px;
+      margin-bottom: 14px;
+    }
+
+    .form-header h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      font-weight: 500;
+    }
+
+    .form-header p {
+      margin: 8px 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .required-note {
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .toolbar button,
+    .submit-row button {
+      border: none;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .primary {
+      background: var(--purple);
+      color: white;
+    }
+
+    .secondary {
+      background: #ede7f6;
+      color: var(--purple-dark);
+    }
+
+    .danger {
+      background: #fce8e6;
+      color: var(--danger);
+    }
+
+    .count {
+      margin-left: auto;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .success {
+      display: none;
+      background: #e6f4ea;
+      color: var(--success);
+      border: 1px solid #b7dfc2;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .success strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .success button {
+      border: none;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      background: var(--purple);
+      color: white;
+      margin-top: 4px;
+    }
+
+    .section-heading {
+      background: var(--purple);
+      color: white;
+      border-radius: 10px 10px 0 0;
+      padding: 18px 24px;
+      margin-top: 18px;
+      border: 1px solid var(--purple);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .section-heading p {
+      margin: 8px 0 0;
+      color: white;
+      font-size: 14px;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading + .question-card {
+      border-radius: 0 0 10px 10px;
+    }
+
+    .question-title {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .qno {
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .required {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      max-width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 4px;
+      font-size: 15px;
+      background: transparent;
+      color: var(--text);
+    }
+
+    select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      background: white;
+    }
+
+    textarea {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      min-height: 86px;
+      padding: 10px;
+      background: white;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 1px 0 var(--purple);
+    }
+
+    .choice-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .choice input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--purple);
+    }
+
+    .error-text {
+      display: none;
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .field-error-message {
+      display: none;
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    .invalid-card .field-error-message {
+      display: block;
+    }
+
+    .optional-checkbox-card .error-text {
+      display: none !important;
+    }
+
+    .invalid-card {
+      border-color: var(--danger);
+    }
+
+    .invalid-card .error-text {
+      display: block;
+    }
+
+    .submit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 10px 2px;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(32, 33, 36, 0.62);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .success-modal {
+      width: min(94vw, 620px);
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+      border-top: 8px solid var(--purple);
+      animation: modalPop 0.22s ease-out;
+    }
+
+    @keyframes modalPop {
+      from {
+        transform: scale(0.94);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #e6f4ea;
+      color: var(--success);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .success-modal h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .success-modal p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions button {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .modal-actions .primary {
+      background: var(--purple);
+      color: white;
+    }
+
+
+    .progress-panel {
+      display: none;
+      background: #f8fafd;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 16px 0 18px;
+      text-align: left;
+    }
+
+    .progress-panel h3 {
+      margin: 0 0 12px;
+      color: var(--purple-dark);
+      font-size: 17px;
+      text-align: center;
+    }
+
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .progress-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .progress-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-value {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--purple);
+    }
+
+    .progress-note {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .modal-actions .secondary {
+      background: #ede7f6;
+      color: var(--purple-dark);
+    }
+
+    .survey-list-modal {
+      width: min(96vw, 860px);
+      max-height: 88vh;
+      overflow: auto;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+      border-top: 8px solid var(--purple);
+    }
+
+    .survey-list-modal h2 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 22px;
+      text-align: center;
+    }
+
+    .survey-list-summary {
+      margin: 8px 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .survey-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: white;
+    }
+
+    .survey-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 14px;
+    }
+
+    .survey-table th,
+    .survey-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .survey-table th {
+      background: #f3effc;
+      color: var(--purple-dark);
+      font-weight: 700;
+    }
+
+    .survey-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .survey-table a {
+      color: var(--purple);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .survey-table a:hover {
+      text-decoration: underline;
+    }
+
+    .survey-list-empty {
+      padding: 18px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 12px 8px 40px;
+      }
+
+      .form-header,
+      .question-card,
+      .section-heading {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .form-header h1 {
+        font-size: 24px;
+      }
+
+      .count {
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .toolbar button,
+      .submit-row button {
+        width: 100%;
+      }
+
+      .success-modal {
+        width: 94vw;
+        padding: 24px 16px;
+        border-radius: 16px;
+      }
+
+      .success-modal h2 {
+        font-size: 21px;
+      }
+
+      .success-modal p {
+        font-size: 15px;
+      }
+
+      .modal-actions button {
+        width: 100%;
+      }
+
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .survey-list-modal {
+        width: 96vw;
+        padding: 18px 12px;
+        border-radius: 16px;
+      }
+
+      .survey-list-modal h2 {
+        font-size: 20px;
+      }
+
+      .submit-row {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .toolbar,
+      .submit-row,
+      .success,
+      .modal-overlay {
+        display: none !important;
+      }
+
+      .page {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .form-header,
+      .question-card,
+      .section-heading {
+        break-inside: avoid;
+      }
+    }
+  
+    .optional-checkbox-card > .error-text {
+      display: none !important;
+    }
+
+
+
+    /* Modern success popup design */
+    .modern-success-modal {
+      width: min(94vw, 520px);
+      background: #f5f3fb;
+      border-radius: 22px;
+      padding: 0 0 22px;
+      overflow: hidden;
+      border-top: none;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+    }
+
+    .success-topbar {
+      background: var(--purple);
+      color: white;
+      padding: 15px 22px;
+      text-align: left;
+    }
+
+    .success-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .home-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid white;
+      width: 25px;
+      height: 25px;
+      border-radius: 6px;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .success-card-main {
+      background: white;
+      margin: 24px 16px 16px;
+      border-radius: 16px;
+      padding: 24px 16px 22px;
+      text-align: center;
+    }
+
+    .success-icon-modern {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 3px solid #1aa37a;
+      color: #0f7d5c;
+      background: #e8f8f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 700;
+    }
+
+    .success-card-main h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      color: #111827;
+      font-weight: 800;
+    }
+
+    .success-card-main p {
+      margin: 0;
+      font-size: 14px;
+      color: #5f6368;
+      line-height: 1.5;
+    }
+
+    .modern-progress-panel {
+      display: none;
+      background: white;
+      margin: 0 16px 18px;
+      border-radius: 16px;
+      padding: 16px;
+      border: none;
+      text-align: center;
+    }
+
+    .modern-progress-panel h3 {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 800;
+    }
+
+    .progress-two-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .progress-box {
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .report-box {
+      background: #edeafb;
+      color: var(--purple-dark);
+    }
+
+    .completed-box {
+      background: #dff5ee;
+      color: #00796b;
+    }
+
+    .pending-box {
+      background: #fff1d9;
+      color: #a35a00;
+      margin-top: 10px;
+    }
+
+    .progress-box .progress-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: inherit;
+    }
+
+    .progress-box .progress-value {
+      display: block;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: inherit;
+    }
+
+    .pending-box .progress-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: #a35a00;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e0e0e8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--purple);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #5f6368;
+    }
+
+    .progress-bottom-row strong {
+      color: var(--purple);
+    }
+
+    .modern-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 0 16px;
+    }
+
+    .modern-actions button {
+      width: 100%;
+      border-radius: 12px;
+      padding: 15px 16px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modern-primary {
+      background: var(--purple) !important;
+      color: white !important;
+    }
+
+    .modern-secondary {
+      background: #22a37a !important;
+      color: white !important;
+    }
+
+    .success-footer {
+      margin-top: 16px;
+      color: #b7b4c9;
+      font-size: 12px;
+      text-align: center;
+    }
+
+   @media (max-width: 640px) {
+  #successModal {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding-top: 14px;
+    padding-bottom: 90px;
+  }
+
+  .modern-success-modal {
+    width: 94vw;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+    border-radius: 20px;
+    padding: 0 0 16px;
+  }
+
+  .success-topbar {
+    padding: 12px 18px;
+  }
+
+  .success-brand {
+    font-size: 13px;
+  }
+
+  .progress-two-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .success-card-main {
+    margin: 14px 14px 12px;
+    padding: 18px 12px 16px;
+  }
+
+  .success-icon-modern {
+    width: 54px;
+    height: 54px;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .success-card-main h2 {
+    font-size: 20px;
+  }
+
+  .success-card-main p {
+    font-size: 13px;
+  }
+
+  .modern-progress-panel {
+    margin: 0 14px 14px;
+    padding: 14px;
+  }
+
+  .progress-box {
+    padding: 11px 8px;
+  }
+
+  .progress-box .progress-value {
+    font-size: 24px;
+  }
+
+  .modern-actions {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .modern-actions button {
+    padding: 13px 14px;
+    font-size: 15px;
+  }
+
+  .success-footer {
+    margin-top: 10px;
+    padding-bottom: 8px;
+  }
+}
+.header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.header-top-row h1 {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.print-report-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.print-report-top-button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  background: #0b57d0;
+  color: white;
+  white-space: nowrap;
+}
+
+.print-report-top-button:hover {
+  background: #0842a0;
+}
+
+.print-report-note {
+  font-size: 12px;
+  color: #d93025;
+  max-width: 230px;
+  text-align: right;
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .form-header {
+    padding-top: 20px;
+  }
+
+  .header-top-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .header-top-row h1 {
+    margin-bottom: 0;
+    line-height: 1.22;
+  }
+
+  .print-report-box {
+    align-items: stretch;
+    width: 100%;
+    margin-top: 2px;
+    gap: 5px;
+  }
+
+  .print-report-top-button {
+    width: 100%;
+    margin-top: 0;
+    padding: 11px 14px;
+  }
+
+  .print-report-note {
+    max-width: 100%;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 0;
+  }
+}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="form-header">
+  <div class="header-top-row">
+    <h1>Socio-Economic Survey 2026 - SVLNS GDC Bheemunipatnam</h1>
+
+    <div class="print-report-box">
+      <button type="button" class="print-report-top-button" onclick="printFinalSurveyReportManual()">
+        Print Final Survey Report
+      </button>
+      <div class="print-report-note">Use this button only after completing all 50 household surveys.</div>
+    </div>
+  </div>
+
+  <p>Dear student go to a household in your village and fill the details of the family in this webform.</p>
+  <div class="required-note">* Indicates required question</div>
+</header>
+
+    <div class="toolbar hidden">
+      <button type="button" class="secondary" onclick="downloadCSV()">Download CSV</button>
+      <button type="button" class="secondary" onclick="window.print()">Print</button>
+      <button type="button" class="danger" onclick="clearSavedResponses()">Clear Saved Responses</button>
+      <div class="count" id="recordCount">Saved responses: 0</div>
+    </div>
+
+    <div class="success" id="successBox">Response saved successfully in this browser.</div>
+
+    <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+      <div class="success-modal modern-success-modal">
+
+        <div class="success-topbar">
+          <div class="success-brand">
+            <span class="home-icon">⌂</span>
+            <span>Socio Economic Survey 2026</span>
+          </div>
+        </div>
+
+        <div class="success-card-main">
+          <div class="success-icon-modern">✓</div>
+          <h2 id="successModalTitle">Survey submitted!</h2>
+          <p id="successModalMessage">Socioeconomic survey completed and recorded.</p>
+        </div>
+
+        <div class="progress-panel modern-progress-panel" id="progressPanel">
+          <h3>Progress Report</h3>
+
+          <div class="progress-two-grid">
+            <div class="progress-box report-box">
+              <span class="progress-label">Report no.</span>
+              <span class="progress-value" id="progressReportNo">...</span>
+            </div>
+
+            <div class="progress-box completed-box">
+              <span class="progress-label">Completed</span>
+              <span class="progress-value" id="progressCompleted">...</span>
+            </div>
+          </div>
+
+          <div class="progress-box pending-box">
+            <span class="progress-label">Pending</span>
+            <span class="progress-value" id="progressPending">...</span>
+            <p class="progress-note" id="progressNote">Checking your submitted survey progress...</p>
+          </div>
+
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+          </div>
+
+          <div class="progress-bottom-row">
+            <span id="progressSmallText">0 of 50 surveys done</span>
+            <strong id="progressPercent">0%</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions modern-actions">
+          <button type="button" class="primary modern-primary" onclick="startAnotherSurvey()">＋ Do another survey</button>
+          <button type="button" class="secondary modern-secondary" onclick="openSurveyListFromLastSubmission()">▣ Check my surveys</button>
+        </div>
+
+        <div class="success-footer">SVLNS GDC Bheemunipatnam</div>
+
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="surveyListModal" role="dialog" aria-modal="true" aria-labelledby="surveyListTitle">
+      <div class="survey-list-modal">
+        <h2 id="surveyListTitle">My Submitted Surveys</h2>
+        <div class="survey-list-summary" id="surveyListSummary">Loading your survey list...</div>
+        <div class="survey-table-wrap" id="surveyTableWrap">
+          <table class="survey-table">
+            <thead>
+              <tr>
+                <th>Report No</th>
+                <th>Family Surveyed</th>
+                <th>Village</th>
+                <th>House No</th>
+                <th>Submitted On</th>
+                <th>PDF Report</th>
+              </tr>
+            </thead>
+            <tbody id="surveyListBody"></tbody>
+          </table>
+        </div>
+        <div class="modal-actions" style="margin-top: 16px;">
+          <button type="button" class="secondary" onclick="closeSurveyList()">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <form id="surveyForm" novalidate>
+
+          <section class="section-heading">
+      <h2>Student Details</h2>
+      <p>Enter student identification details.</p>
+    </section>
+
+<div class="question-card " data-qno="1">
+        <label class="question-title" for="q1">
+          <span class="qno">1.</span> Name of the Student <span class="required">*</span>
+        </label>
+
+        
+        <input id="q1" name="1. Name of the Student" type="text" required placeholder="Enter alphabets only" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="2">
+        <label class="question-title" for="q2">
+          <span class="qno">2.</span> Group <span class="required">*</span>
+        </label>
+
+        
+        <select id="q2" name="2. Group" required>
+          <option value="">Choose</option>
+          <option value="B.A Honours (Political Science) Sem II">B.A Honours (Political Science) Sem II</option>
+          <option value="B.Com Honours (Computer Applications) Sem II">B.Com Honours (Computer Applications) Sem II</option>
+          <option value="B.Sc Honours (Mathematics) Sem II">B.Sc Honours (Mathematics) Sem II</option>
+          <option value="B.Sc Honours (Chemistry) Sem II">B.Sc Honours (Chemistry) Sem II</option>
+          <option value="B.Sc Honours (Computer Science) Sem II">B.Sc Honours (Computer Science) Sem II</option>
+          <option value="B.Sc Honours (Zoology) Sem II">B.Sc Honours (Zoology) Sem II</option>
+          <option value="B.Sc Honours (Physics) Sem II">B.Sc Honours (Physics) Sem II</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="3">
+        <label class="question-title" for="q3">
+          <span class="qno">3.</span> Registration No <span class="required">*</span>
+        </label>
+
+        <div class="note">Note : Registration No means Your Hall Ticket No</div>
+        <input id="q3" name="3. Registration No" type="text" required inputmode="numeric" maxlength="12" pattern="\d{12}" placeholder="Enter exactly 12 digits" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="4">
+        <label class="question-title" for="q4">
+          <span class="qno">4.</span> email id <span class="required">*</span>
+        </label>
+
+        
+        <input id="q4" name="4. email id" type="email" required placeholder="Example: student@gmail.com" />
+
+      </div>
+
+
+          <section class="section-heading">
+      <h2>Family Details</h2>
+      <p>Enter household and family details. At least one family member must be entered.</p>
+    </section>
+
+<div class="question-card " data-qno="5">
+        <label class="question-title" for="q5">
+          <span class="qno">5.</span> House No <span class="required">*</span>
+        </label>
+
+        
+        <input id="q5" name="5. House No" type="text" required placeholder="" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="6">
+        <label class="question-title" for="q6">
+          <span class="qno">6.</span> Habitat <span class="required">*</span>
+        </label>
+
+        <div class="note">Note: Habitat means your village</div>
+        <input id="q6" name="6. Habitat" type="text" required placeholder="Enter place name only" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="7">
+        <label class="question-title" for="q7">
+          <span class="qno">7.</span> Panchayat <span class="required">*</span>
+        </label>
+
+        
+        <input id="q7" name="7. Panchayat" type="text" required placeholder="Enter panchayat name only" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="8">
+        <label class="question-title" for="q8">
+          <span class="qno">8.</span> Post Office <span class="required">*</span>
+        </label>
+
+        
+        <input id="q8" name="8. Post Office" type="text" required placeholder="Enter post office name only" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="9">
+        <label class="question-title" for="q9">
+          <span class="qno">9.</span> Mandal <span class="required">*</span>
+        </label>
+
+        
+        <input id="q9" name="9. Mandal" type="text" required placeholder="Enter mandal name only" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="10">
+        <label class="question-title" for="q10">
+          <span class="qno">10.</span> District <span class="required">*</span>
+        </label>
+
+        
+        <input id="q10" name="10. District" type="text" required placeholder="Enter district name only" />
+
+      </div>
+<div class="question-card " data-qno="11">
+        <label class="question-title" for="q11">
+          <span class="qno">11.</span> Name of the Person 1 <span class="required">*</span>
+        </label>
+
+        
+        <input id="q11" name="11. Name of the Person 1" type="text" required placeholder="Enter alphabets only" />
+
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="12" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">12.</span> Gender <span class="required">*</span>
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="12. Gender" value="Male" />
+            <span>Male</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="12. Gender" value="Female" />
+            <span>Female</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card " data-qno="13">
+        <label class="question-title" for="q13">
+          <span class="qno">13.</span> Age <span class="required">*</span>
+        </label>
+
+        
+        <input id="q13" name="13. Age" type="number" required min="0" max="120" placeholder="0 to 120" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="14">
+        <label class="question-title" for="q14">
+          <span class="qno">14.</span> Education <span class="required">*</span>
+        </label>
+
+        
+        <select id="q14" name="14. Education" required>
+          <option value="">Choose</option>
+          <option value="Higher Education">Higher Education</option>
+          <option value="Secondary Education">Secondary Education</option>
+          <option value="Primary Education">Primary Education</option>
+          <option value="Un-Educated">Un-Educated</option>
+          <option value="Not Applicable">Not Applicable</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="15">
+        <label class="question-title" for="q15">
+          <span class="qno">15.</span> Profession/Occupation <span class="required">*</span>
+        </label>
+
+        
+        <select id="q15" name="15. Profession/Occupation" required>
+          <option value="">Choose</option>
+          <option value="Farmer">Farmer</option>
+          <option value="Agricultural Labourer">Agricultural Labourer</option>
+           <option value="House wife">House wife</option>
+          <option value="Student">Student</option>
+          <option value="Dairy Farmer">Dairy Farmer</option>
+          <option value="Poultry Farmer">Poultry Farmer</option>
+          <option value="Fisherman">Fisherman</option>
+          <option value="Weaver">Weaver</option>
+          <option value="Blacksmith">Blacksmith</option>
+          <option value="Carpenter">Carpenter</option>
+          <option value="Potter">Potter</option>
+          <option value="Goldsmith">Goldsmith</option>
+          <option value="Barber">Barber</option>
+          <option value="Washerman">Washerman</option>
+          <option value="Shopkeeper">Shopkeeper</option>
+          <option value="Tea Stall Owner">Tea Stall Owner</option>
+          <option value="Food Vendor">Food Vendor</option>
+          <option value="Tailor">Tailor</option>
+          <option value="Mechanic">Mechanic</option>
+          <option value="Auto Driver">Auto Driver</option>
+          <option value="Teacher">Teacher</option>
+          <option value="Village Administrative Officer (VRO/VAO)">Village Administrative Officer (VRO/VAO)</option>
+          <option value="Health Worker (ANM/ASHA)">Health Worker (ANM/ASHA)</option>
+          <option value="Police">Police</option>
+          <option value="Bank Employee">Bank Employee</option>
+          <option value="Post Office Employee">Post Office Employee</option>
+          <option value="Construction Worker">Construction Worker</option>
+          <option value="Electrician">Electrician</option>
+          <option value="Plumber">Plumber</option>
+          <option value="Daily Wage Labourer">Daily Wage Labourer</option>
+          <option value="Self-Help Group Member">Self-Help Group Member</option>
+          <option value="Small Business Owner">Small Business Owner</option>
+          <option value="Food Processing Worker">Food Processing Worker</option>
+          <option value="Mobile Repair Technician">Mobile Repair Technician</option>
+          <option value="CSC/Digital Service Provider">CSC/Digital Service Provider</option>
+                   <option value="Other">Other</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="16">
+        <label class="question-title" for="q16">
+          <span class="qno">16.</span> Name of the Person 2
+        </label>
+
+        
+        <input id="q16" name="16. Name of the Person 2" type="text" placeholder="Enter alphabets only" />
+
+      </div>
+
+
+      <div class="question-card checkbox-card optional-checkbox-card " data-qno="17">
+        <div class="question-title">
+          <span class="qno">17.</span> Gender.
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="17. Gender." value="Male" />
+            <span>Male</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="17. Gender." value="Female" />
+            <span>Female</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card " data-qno="18">
+        <label class="question-title" for="q18">
+          <span class="qno">18.</span> Age.
+        </label>
+
+        
+        <input id="q18" name="18. Age." type="number" min="0" max="120" placeholder="0 to 120" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="19">
+        <label class="question-title" for="q19">
+          <span class="qno">19.</span> Education.
+        </label>
+
+        
+        <select id="q19" name="19. Education.">
+          <option value="">Choose</option>
+          <option value="Higher Education">Higher Education</option>
+          <option value="Secondary Education">Secondary Education</option>
+          <option value="Primary Education">Primary Education</option>
+          <option value="Un-Educated">Un-Educated</option>
+          <option value="NA">NA</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="20">
+        <label class="question-title" for="q20">
+          <span class="qno">20.</span> Profession/Occupation
+        </label>
+
+        
+        <select id="q20" name="20. Profession/Occupation">
+          <option value="">Choose</option>
+          <option value="Farmer">Farmer</option>
+          <option value="Agricultural Labourer">Agricultural Labourer</option>
+           <option value="House wife">House wife</option>
+          <option value="Student">Student</option>
+          <option value="Dairy Farmer">Dairy Farmer</option>
+          <option value="Poultry Farmer">Poultry Farmer</option>
+          <option value="Fisherman">Fisherman</option>
+          <option value="Weaver">Weaver</option>
+          <option value="Blacksmith">Blacksmith</option>
+          <option value="Carpenter">Carpenter</option>
+          <option value="Potter">Potter</option>
+          <option value="Goldsmith">Goldsmith</option>
+          <option value="Barber">Barber</option>
+          <option value="Washerman">Washerman</option>
+          <option value="Shopkeeper">Shopkeeper</option>
+          <option value="Tea Stall Owner">Tea Stall Owner</option>
+          <option value="Food Vendor">Food Vendor</option>
+          <option value="Tailor">Tailor</option>
+          <option value="Mechanic">Mechanic</option>
+          <option value="Auto Driver">Auto Driver</option>
+          <option value="Teacher">Teacher</option>
+          <option value="Village Administrative Officer (VRO/VAO)">Village Administrative Officer (VRO/VAO)</option>
+          <option value="Health Worker (ANM/ASHA)">Health Worker (ANM/ASHA)</option>
+          <option value="Police">Police</option>
+          <option value="Bank Employee">Bank Employee</option>
+          <option value="Post Office Employee">Post Office Employee</option>
+          <option value="Construction Worker">Construction Worker</option>
+          <option value="Electrician">Electrician</option>
+          <option value="Plumber">Plumber</option>
+          <option value="Daily Wage Labourer">Daily Wage Labourer</option>
+          <option value="Self-Help Group Member">Self-Help Group Member</option>
+          <option value="Small Business Owner">Small Business Owner</option>
+          <option value="Food Processing Worker">Food Processing Worker</option>
+          <option value="Mobile Repair Technician">Mobile Repair Technician</option>
+          <option value="CSC/Digital Service Provider">CSC/Digital Service Provider</option>
+                <option value="Other">Other</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="21">
+        <label class="question-title" for="q21">
+          <span class="qno">21.</span> Name of the Person 3
+        </label>
+
+        
+        <input id="q21" name="21. Name of the Person 3" type="text" placeholder="Enter alphabets only" />
+
+      </div>
+
+
+      <div class="question-card checkbox-card optional-checkbox-card " data-qno="22">
+        <div class="question-title">
+          <span class="qno">22.</span> Gender..
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="22. Gender.." value="Male" />
+            <span>Male</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="22. Gender.." value="Female" />
+            <span>Female</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card " data-qno="23">
+        <label class="question-title" for="q23">
+          <span class="qno">23.</span> Age..
+        </label>
+
+        
+        <input id="q23" name="23. Age.." type="number" min="0" max="120" placeholder="0 to 120" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="24">
+        <label class="question-title" for="q24">
+          <span class="qno">24.</span> Education..
+        </label>
+
+        
+        <select id="q24" name="24. Education..">
+          <option value="">Choose</option>
+          <option value="Higher Education">Higher Education</option>
+          <option value="Secondary Education">Secondary Education</option>
+          <option value="Primary Education">Primary Education</option>
+          <option value="Un-Educated">Un-Educated</option>
+          <option value="NA">NA</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="25">
+        <label class="question-title" for="q25">
+          <span class="qno">25.</span> Profession/Occupation
+        </label>
+
+        
+        <select id="q25" name="25. Profession/Occupation">
+          <option value="">Choose</option>
+          <option value="Farmer">Farmer</option>
+          <option value="Agricultural Labourer">Agricultural Labourer</option>
+           <option value="House wife">House wife</option>
+          <option value="Student">Student</option>
+          <option value="Dairy Farmer">Dairy Farmer</option>
+          <option value="Poultry Farmer">Poultry Farmer</option>
+          <option value="Fisherman">Fisherman</option>
+          <option value="Weaver">Weaver</option>
+          <option value="Blacksmith">Blacksmith</option>
+          <option value="Carpenter">Carpenter</option>
+          <option value="Potter">Potter</option>
+          <option value="Goldsmith">Goldsmith</option>
+          <option value="Barber">Barber</option>
+          <option value="Washerman">Washerman</option>
+          <option value="Shopkeeper">Shopkeeper</option>
+          <option value="Tea Stall Owner">Tea Stall Owner</option>
+          <option value="Food Vendor">Food Vendor</option>
+          <option value="Tailor">Tailor</option>
+          <option value="Mechanic">Mechanic</option>
+          <option value="Auto Driver">Auto Driver</option>
+          <option value="Teacher">Teacher</option>
+          <option value="Village Administrative Officer (VRO/VAO)">Village Administrative Officer (VRO/VAO)</option>
+          <option value="Health Worker (ANM/ASHA)">Health Worker (ANM/ASHA)</option>
+          <option value="Police">Police</option>
+          <option value="Bank Employee">Bank Employee</option>
+          <option value="Post Office Employee">Post Office Employee</option>
+          <option value="Construction Worker">Construction Worker</option>
+          <option value="Electrician">Electrician</option>
+          <option value="Plumber">Plumber</option>
+          <option value="Daily Wage Labourer">Daily Wage Labourer</option>
+          <option value="Self-Help Group Member">Self-Help Group Member</option>
+          <option value="Small Business Owner">Small Business Owner</option>
+          <option value="Food Processing Worker">Food Processing Worker</option>
+          <option value="Mobile Repair Technician">Mobile Repair Technician</option>
+          <option value="CSC/Digital Service Provider">CSC/Digital Service Provider</option>
+                   <option value="Other">Other</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="26">
+        <label class="question-title" for="q26">
+          <span class="qno">26.</span> Name of the Person 4
+        </label>
+
+        
+        <input id="q26" name="26. Name of the Person 4" type="text" placeholder="Enter alphabets only" />
+
+      </div>
+
+
+      <div class="question-card checkbox-card optional-checkbox-card " data-qno="27">
+        <div class="question-title">
+          <span class="qno">27.</span> Gender...
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="27. Gender..." value="Male" />
+            <span>Male</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="27. Gender..." value="Female" />
+            <span>Female</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card " data-qno="28">
+        <label class="question-title" for="q28">
+          <span class="qno">28.</span> Age...
+        </label>
+
+        
+        <input id="q28" name="28. Age..." type="number" min="0" max="120" placeholder="0 to 120" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="29">
+        <label class="question-title" for="q29">
+          <span class="qno">29.</span> Education...
+        </label>
+
+        
+        <select id="q29" name="29. Education...">
+          <option value="">Choose</option>
+          <option value="Higher Education">Higher Education</option>
+          <option value="Secondary Education">Secondary Education</option>
+          <option value="Primary Education">Primary Education</option>
+          <option value="Un-Educated">Un-Educated</option>
+          <option value="NA">NA</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="30">
+        <label class="question-title" for="q30">
+          <span class="qno">30.</span> Profession/Occupation
+        </label>
+
+        
+        <select id="q30" name="30. Profession/Occupation">
+          <option value="">Choose</option>
+          <option value="Farmer">Farmer</option>
+          <option value="Agricultural Labourer">Agricultural Labourer</option>
+          <option value="House wife">House wife</option>
+          <option value="Student">Student</option>
+          <option value="Dairy Farmer">Dairy Farmer</option>
+          <option value="Poultry Farmer">Poultry Farmer</option>
+          <option value="Fisherman">Fisherman</option>
+          <option value="Weaver">Weaver</option>
+          <option value="Blacksmith">Blacksmith</option>
+          <option value="Carpenter">Carpenter</option>
+          <option value="Potter">Potter</option>
+          <option value="Goldsmith">Goldsmith</option>
+          <option value="Barber">Barber</option>
+          <option value="Washerman">Washerman</option>
+          <option value="Shopkeeper">Shopkeeper</option>
+          <option value="Tea Stall Owner">Tea Stall Owner</option>
+          <option value="Food Vendor">Food Vendor</option>
+          <option value="Tailor">Tailor</option>
+          <option value="Mechanic">Mechanic</option>
+          <option value="Auto Driver">Auto Driver</option>
+          <option value="Teacher">Teacher</option>
+          <option value="Village Administrative Officer (VRO/VAO)">Village Administrative Officer (VRO/VAO)</option>
+          <option value="Health Worker (ANM/ASHA)">Health Worker (ANM/ASHA)</option>
+          <option value="Police">Police</option>
+          <option value="Bank Employee">Bank Employee</option>
+          <option value="Post Office Employee">Post Office Employee</option>
+          <option value="Construction Worker">Construction Worker</option>
+          <option value="Electrician">Electrician</option>
+          <option value="Plumber">Plumber</option>
+          <option value="Daily Wage Labourer">Daily Wage Labourer</option>
+          <option value="Self-Help Group Member">Self-Help Group Member</option>
+          <option value="Small Business Owner">Small Business Owner</option>
+          <option value="Food Processing Worker">Food Processing Worker</option>
+          <option value="Mobile Repair Technician">Mobile Repair Technician</option>
+          <option value="CSC/Digital Service Provider">CSC/Digital Service Provider</option>
+                    <option value="Other">Other</option>
+        </select>
+
+      </div>
+
+
+    <section class="section-heading">
+      <h2>Social Status Details</h2>
+      <p>Please fill the caste subcaste and Religion details</p>
+    </section>
+
+
+      <div class="question-card " data-qno="31">
+        <label class="question-title" for="q31">
+          <span class="qno">31.</span> Caste <span class="required">*</span>
+        </label>
+
+        
+        <select id="q31" name="31. Caste" required>
+          <option value="">Choose</option>
+          <option value="SC">SC</option>
+          <option value="ST">ST</option>
+          <option value="BC-A">BC-A</option>
+          <option value="BC-B">BC-B</option>
+          <option value="BC-C">BC-C</option>
+          <option value="BC-D">BC-D</option>
+          <option value="BC-E">BC-E</option>
+          <option value="OC">OC</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="32">
+        <label class="question-title" for="q32">
+          <span class="qno">32.</span> Sub Caste <span class="required">*</span>
+        </label>
+
+        
+        <input id="q32" name="32. Sub Caste" type="text" required placeholder="Enter text only" />
+
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="33" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">33.</span> Religion <span class="required">*</span>
+        </div>
+        <div class="note">Mark only one oval.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="33. Religion" value="Hindu" />
+            <span>Hindu</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="33. Religion" value="Christian" />
+            <span>Christian</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="33. Religion" value="Muslim" />
+            <span>Muslim</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="33. Religion" value="Other" />
+            <span>Other</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+    <section class="section-heading">
+      <h2>Economic Status Details</h2>
+      <p>Please fill the economic status details</p>
+    </section>
+
+
+      <div class="question-card " data-qno="34">
+        <label class="question-title" for="q34">
+          <span class="qno">34.</span> Type of house building <span class="required">*</span>
+        </label>
+
+        
+        <select id="q34" name="34. Type of house building" required>
+          <option value="">Choose</option>
+          <option value="Hut">Hut</option>
+          <option value="Semi Pucca">Semi Pucca</option>
+          <option value="Pucca">Pucca</option>
+          <option value="Apartment">Apartment</option>
+          <option value="Bunglaw">Bunglaw</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="35">
+        <label class="question-title" for="q35">
+          <span class="qno">35.</span> Nature of hose building <span class="required">*</span>
+        </label>
+
+        
+        <select id="q35" name="35. Nature of hose building" required>
+          <option value="">Choose</option>
+          <option value="Own">Own</option>
+          <option value="Rented">Rented</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="36">
+        <label class="question-title" for="q36">
+          <span class="qno">36.</span> Drinking water facility <span class="required">*</span>
+        </label>
+
+        
+        <select id="q36" name="36. Drinking water facility" required>
+          <option value="">Choose</option>
+          <option value="Well">Well</option>
+          <option value="Borewell">Borewell</option>
+          <option value="Government Tap Connection">Government Tap Connection</option>
+          <option value="Common tap">Common tap</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="37" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">37.</span> Availability of agricultural land <span class="required">*</span>
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="37. Availability of agricultural land" value="Yes" />
+            <span>Yes</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="37. Availability of agricultural land" value="No" />
+            <span>No</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card " data-qno="38">
+        <label class="question-title" for="q38">
+          <span class="qno">38.</span> Extent of agricultural land (in acres) <span class="required">*</span>
+        </label>
+
+        
+        <input id="q38" name="38. Extent of agricultural land (in acres)" type="text" required inputmode="decimal" placeholder="Example: 0, 1, 1.5" />
+
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="39" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">39.</span> Names of crops <span class="required">*</span>
+        </div>
+        <div class="note">Tick all that apply.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="39. Names of crops" value="Paddy" />
+            <span>Paddy</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="39. Names of crops" value="Sugarcane" />
+            <span>Sugarcane</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="39. Names of crops" value="Groundnuts" />
+            <span>Groundnuts</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="39. Names of crops" value="Vegetables" />
+            <span>Vegetables</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="39. Names of crops" value="Any other" />
+            <span>Any other</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="39. Names of crops" value="Not Applicable" />
+            <span>Not Applicable</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card " data-qno="40">
+        <label class="question-title" for="q40">
+          <span class="qno">40.</span> No of cows <span class="required">*</span>
+        </label>
+
+        
+        <input id="q40" name="40. No of cows" type="number" required min="0" step="1" placeholder="Enter 0 or more" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="41">
+        <label class="question-title" for="q41">
+          <span class="qno">41.</span> No of ox <span class="required">*</span>
+        </label>
+
+        
+        <input id="q41" name="41. No of ox" type="number" required min="0" step="1" placeholder="Enter 0 or more" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="42">
+        <label class="question-title" for="q42">
+          <span class="qno">42.</span> No of buffaloes <span class="required">*</span>
+        </label>
+
+        
+        <input id="q42" name="42. No of buffaloes" type="number" required min="0" step="1" placeholder="Enter 0 or more" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="43">
+        <label class="question-title" for="q43">
+          <span class="qno">43.</span> No of sheeps and goats <span class="required">*</span>
+        </label>
+
+        
+        <input id="q43" name="43. No of sheeps and goats" type="number" required min="0" step="1" placeholder="Enter 0 or more" />
+
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="44" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">44.</span> Do you have own toilet <span class="required">*</span>
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="44. Do you have own toilet" value="Yes" />
+            <span>Yes</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="44. Do you have own toilet" value="No" />
+            <span>No</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="45" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">45.</span> Type of coocking fuel used <span class="required">*</span>
+        </div>
+        <div class="note">Tick all that apply.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="45. Type of coocking fuel used" value="LPG Gas" />
+            <span>LPG Gas</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="45. Type of coocking fuel used" value="Kirosene" />
+            <span>Kirosene</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="45. Type of coocking fuel used" value="Electricity" />
+            <span>Electricity</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="45. Type of coocking fuel used" value="Wood" />
+            <span>Wood</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="45. Type of coocking fuel used" value="Others" />
+            <span>Others</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="46" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">46.</span> Is any family member part of Dwacra Group <span class="required">*</span>
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="46. Is any family member part of Dwacra Group" value="Yes" />
+            <span>Yes</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="46. Is any family member part of Dwacra Group" value="No" />
+            <span>No</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="47" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">47.</span> Do you have ration card <span class="required">*</span>
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="47. Do you have ration card" value="Yes" />
+            <span>Yes</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="47. Do you have ration card" value="No" />
+            <span>No</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="48" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">48.</span> Type of vehicle you have <span class="required">*</span>
+        </div>
+        <div class="note">Tick all that apply.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="48. Type of vehicle you have" value="Two wheeler" />
+            <span>Two wheeler</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="48. Type of vehicle you have" value="Auto" />
+            <span>Auto</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="48. Type of vehicle you have" value="Car" />
+            <span>Car</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="48. Type of vehicle you have" value="No Vehicle" />
+            <span>No Vehicle</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="48. Type of vehicle you have" value="Any other vehicle" />
+            <span>Any other vehicle</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+    <section class="section-heading">
+      <h2>Health Details</h2>
+      <p>Please enter the health details of the family</p>
+    </section>
+
+
+      <div class="question-card " data-qno="49">
+        <label class="question-title" for="q49">
+          <span class="qno">49.</span> Diseases in family <span class="required">*</span>
+        </label>
+
+        
+        <textarea id="q49" name="49. Diseases in family" required placeholder="Enter text only. Numbers are not allowed"></textarea>
+
+      </div>
+
+
+      <div class="question-card " data-qno="50">
+        <label class="question-title" for="q50">
+          <span class="qno">50.</span> Treatment in which hospital <span class="required">*</span>
+        </label>
+
+        
+        <input id="q50" name="50. Treatment in which hospital" type="text" required placeholder="Enter hospital name only" />
+
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="51" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">51.</span> Do you have Government Arogyasri Card <span class="required">*</span>
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="51. Do you have Government Arogyasri Card" value="Yes" />
+            <span>Yes</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="51. Do you have Government Arogyasri Card" value="No" />
+            <span>No</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card " data-qno="52">
+        <label class="question-title" for="q52">
+          <span class="qno">52.</span> Any physical handicapped persons in family <span class="required">*</span>
+        </label>
+
+        <div class="note">No - Skip to question 57</div>
+        <select id="q52" name="52. Any physical handicapped persons in family" required>
+          <option value="">Choose</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+
+      </div>
+
+
+    <section class="section-heading" id="phDetailsHeading">
+      <h2>Enter the Physically handicapped details below</h2>
+      
+    </section>
+
+
+      <div class="question-card " data-qno="53">
+        <label class="question-title" for="q53">
+          <span class="qno">53.</span> Name of the person <span class="required">*</span>
+        </label>
+
+        
+        <input id="q53" name="53. Name of the person" type="text" required placeholder="Enter alphabets only" />
+
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="54" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">54.</span> Gender of ph <span class="required">*</span>
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="54. Gender of ph" value="Male" />
+            <span>Male</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="54. Gender of ph" value="Female" />
+            <span>Female</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card " data-qno="55">
+        <label class="question-title" for="q55">
+          <span class="qno">55.</span> Age of ph <span class="required">*</span>
+        </label>
+
+        
+        <input id="q55" name="55. Age of ph" type="number" required min="0" max="120" placeholder="0 to 120" />
+
+      </div>
+
+
+      <div class="question-card " data-qno="56">
+        <label class="question-title" for="q56">
+          <span class="qno">56.</span> Nature of disability <span class="required">*</span>
+        </label>
+
+        
+        <textarea id="q56" name="56. Nature of disability" required placeholder="Enter text only. Numbers are not allowed"></textarea>
+
+      </div>
+
+
+    <section class="section-heading">
+      <h2>Other Details</h2>
+      <p>Please enter the home appliances details</p>
+    </section>
+
+
+      <div class="question-card checkbox-card " data-qno="57" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">57.</span> Do you have TV <span class="required">*</span>
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="57. Do you have TV" value="Yes" />
+            <span>Yes</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="57. Do you have TV" value="No" />
+            <span>No</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="58" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">58.</span> Do you have Dish Connection <span class="required">*</span>
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="58. Do you have Dish Connection" value="Yes" />
+            <span>Yes</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="58. Do you have Dish Connection" value="No" />
+            <span>No</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="59" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">59.</span> Do you have Laptop <span class="required">*</span>
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="59. Do you have Laptop" value="Yes" />
+            <span>Yes</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="59. Do you have Laptop" value="No" />
+            <span>No</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card checkbox-card " data-qno="60" data-required-group="true">
+        <div class="question-title">
+          <span class="qno">60.</span> Is internet available at home <span class="required">*</span>
+        </div>
+        <div class="note">Select one option.</div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="checkbox" name="60. Is internet available at home" value="Yes" />
+            <span>Yes</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="60. Is internet available at home" value="No" />
+            <span>No</span>
+          </label>
+        </div>
+        <div class="error-text">Please select at least one option.</div>
+      </div>
+
+
+      <div class="question-card " data-qno="61">
+        <label class="question-title" for="q61">
+          <span class="qno">61.</span> Channels watched regularly <span class="required">*</span>
+        </label>
+
+        
+        <textarea id="q61" name="61. Channels watched regularly" required placeholder="Enter channel names or numbers, e.g., ETV, TV9, 10TV, Gemini"></textarea>
+
+      </div>
+
+
+      <div class="question-card " data-qno="62">
+        <label class="question-title" for="q62">
+          <span class="qno">62.</span> Do you have mobile <span class="required">*</span>
+        </label>
+
+        
+        <select id="q62" name="62. Do you have mobile" required>
+          <option value="">Choose</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+
+      </div>
+
+
+    <section class="section-heading">
+      <h2>Mobile details</h2>
+      
+    </section>
+
+
+      <div class="question-card " data-qno="63">
+        <label class="question-title" for="q63">
+          <span class="qno">63.</span> Mobile No <span class="required">*</span>
+        </label>
+
+        
+        <input id="q63" name="63. Mobile No" type="tel" required inputmode="numeric" maxlength="10" pattern="\d{10}" placeholder="Enter 10 digit mobile number" />
+
+      </div>
+
+
+    <section class="section-heading">
+      <h2>Any three problems faced in the village</h2>
+      <p>Write problems faced in the village</p>
+    </section>
+
+
+      <div class="question-card " data-qno="64">
+        <label class="question-title" for="q64">
+          <span class="qno">64.</span> Problem 1 <span class="required">*</span>
+        </label>
+
+        
+        <select id="q64" name="64. Problem 1" required>
+          <option value="">Choose</option>
+          <option value="Drinking water">Drinking water</option>
+          <option value="Water problem">Water problem</option>
+          <option value="Electricity">Electricity</option>
+          <option value="Roads and connectivity">Roads and connectivity</option>
+          <option value="Medical facilities">Medical facilities</option>
+          <option value="Unemployment">Unemployment</option>
+          <option value="Child Labour">Child Labour</option>
+          <option value="Poverty">Poverty</option>
+          <option value="Lack of Communication network">Lack of Communication network</option>
+          <option value="Transportation">Transportation</option>
+          <option value="Illiterycy">Illiterycy</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="65">
+        <label class="question-title" for="q65">
+          <span class="qno">65.</span> Problem 2 <span class="required">*</span>
+        </label>
+
+        
+        <select id="q65" name="65. Problem 2" required>
+          <option value="">Choose</option>
+          <option value="Drinking water">Drinking water</option>
+          <option value="Water problem">Water problem</option>
+          <option value="Electricity">Electricity</option>
+          <option value="Roads and connectivity">Roads and connectivity</option>
+          <option value="Medical facilities">Medical facilities</option>
+          <option value="Unemployment">Unemployment</option>
+          <option value="Child Labour">Child Labour</option>
+          <option value="Poverty">Poverty</option>
+          <option value="Lack of Communication network">Lack of Communication network</option>
+          <option value="Transportation">Transportation</option>
+          <option value="Illiterycy">Illiterycy</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="66">
+        <label class="question-title" for="q66">
+          <span class="qno">66.</span> Problem 3 <span class="required">*</span>
+        </label>
+
+        
+        <select id="q66" name="66. Problem 3" required>
+          <option value="">Choose</option>
+          <option value="Drinking water">Drinking water</option>
+          <option value="Water problem">Water problem</option>
+          <option value="Electricity">Electricity</option>
+          <option value="Roads and connectivity">Roads and connectivity</option>
+          <option value="Medical facilities">Medical facilities</option>
+          <option value="Unemployment">Unemployment</option>
+          <option value="Child Labour">Child Labour</option>
+          <option value="Poverty">Poverty</option>
+          <option value="Lack of Communication network">Lack of Communication network</option>
+          <option value="Transportation">Transportation</option>
+          <option value="Illiterycy">Illiterycy</option>
+        </select>
+
+      </div>
+
+
+      <div class="question-card " data-qno="67">
+        <label class="question-title" for="q67">
+          <span class="qno">67.</span> Upload survey image <span class="required">*</span>
+        </label>
+
+        <div class="note">Note: Upload only a GPS Map Camera photo taken in landscape mode. The photo must clearly show location, date, and time. File size should be less than 2 MB.</div>
+        <input id="q67" name="67. Upload survey image" type="file" accept="image/*" required />
+        <label class="choice" style="margin-top: 12px;">
+  <input type="checkbox" id="q67GpsConfirm" name="67A. GPS Map Camera confirmation" value="Confirmed" />
+  <span>I confirm that this is a GPS Map Camera photo taken in landscape mode.</span>
+</label>
+        <div class="note">Once the form is submitted successfully, the survey report will be sent to your registered email ID.</div>
+
+      </div>
+
+
+      <div class="submit-row">
+        <button type="reset" class="secondary">Clear form</button>
+        <button type="submit" class="primary">Submit</button>
+      </div>
+    </form>
+
+    <div class="footer-note">
+      Copyright © 2026 SVLNS GDC Bheemunipatnam. Designed and developed by IQAC, SVLNS Government Degree College, Bheemunipatnam.
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "svlns_gdc_bheemunipatnam_socio_economic_survey_2026";
+
+    // STEP 1:
+    // After deploying the Google Apps Script as a Web App,
+    // paste the Web App URL below between the quotes.
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxHk0A6fLjp4q9QEEknVh1fLs-isIHUIEkd3Pem6spKp8wObqTonPxY1EPLAMM378g/exec";
+
+    const form = document.getElementById("surveyForm");
+    const successBox = document.getElementById("successBox");
+    const successModal = document.getElementById("successModal");
+    const successModalMessage = document.getElementById("successModalMessage");
+    const progressPanel = document.getElementById("progressPanel");
+    const progressReportNo = document.getElementById("progressReportNo");
+    const progressCompleted = document.getElementById("progressCompleted");
+    const progressPending = document.getElementById("progressPending");
+    const progressNote = document.getElementById("progressNote");
+    const progressBarFill = document.getElementById("progressBarFill");
+    const progressSmallText = document.getElementById("progressSmallText");
+    const progressPercent = document.getElementById("progressPercent");
+    const surveyListModal = document.getElementById("surveyListModal");
+    const surveyListSummary = document.getElementById("surveyListSummary");
+    const surveyListBody = document.getElementById("surveyListBody");
+    const surveyTableWrap = document.getElementById("surveyTableWrap");
+    const recordCount = document.getElementById("recordCount");
+
+    let lastSubmittedRegistrationNo = "";
+    let lastSubmittedEmail = "";
+
+    let keepSuccessMessageAfterReset = false;
+
+    const phSelect = document.getElementById("q52");
+    const phQuestionNumbers = ["53", "54", "55", "56"];
+
+    function getSavedResponses() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveResponses(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      updateRecordCount();
+    }
+
+    function updateRecordCount() {
+      const count = getSavedResponses().length;
+      recordCount.textContent = "Saved responses: " + count;
+    }
+
+    function setHandicappedVisibility() {
+      const show = phSelect.value === "Yes";
+      const phHeading = document.getElementById("phDetailsHeading");
+
+      if (phHeading) {
+        phHeading.classList.toggle("hidden", !show);
+      }
+
+      phQuestionNumbers.forEach(num => {
+        const card = document.querySelector('[data-qno="' + num + '"]');
+        if (!card) return;
+
+        card.classList.toggle("hidden", !show);
+
+        card.querySelectorAll("input, textarea, select").forEach(input => {
+          if (!show) {
+            input.dataset.wasRequired = input.required ? "true" : "false";
+            input.required = false;
+            if (input.type === "checkbox") input.checked = false;
+            else input.value = "";
+          } else if (input.dataset.wasRequired === "true") {
+            input.required = true;
+          }
+        });
+
+        if (!show) {
+          card.classList.remove("invalid-card");
+          const messageBox = card.querySelector(".field-error-message");
+          if (messageBox) messageBox.textContent = "";
+        }
+      });
+    }
+
+    phSelect.addEventListener("change", setHandicappedVisibility);
+    setHandicappedVisibility();
+
+    const singleChoiceCheckboxQuestionNumbers = [
+      "12", "17", "22", "27", "33", "37", "44", "46", "47", "51", "54", "57", "58", "59", "60"
+    ];
+
+    function handleSingleChoiceCheckbox(field) {
+      if (!field || field.type !== "checkbox") return;
+
+      const card = field.closest(".question-card");
+      if (!card) return;
+
+      const qno = card.dataset.qno;
+      if (!singleChoiceCheckboxQuestionNumbers.includes(qno)) return;
+
+      if (field.checked) {
+        const checkboxes = Array.from(card.querySelectorAll('input[type="checkbox"]'));
+        checkboxes.forEach(box => {
+          if (box !== field) {
+            box.checked = false;
+          }
+        });
+      }
+
+      card.classList.remove("invalid-card");
+
+      const messageBox = card.querySelector(".field-error-message");
+      if (messageBox) {
+        messageBox.textContent = "";
+      }
+    }
+
+    function validateSingleChoiceCheckboxes() {
+      let valid = true;
+
+      singleChoiceCheckboxQuestionNumbers.forEach(qno => {
+        const card = document.querySelector('[data-qno="' + qno + '"]');
+        if (!card || card.classList.contains("hidden")) return;
+
+        const checkedBoxes = card.querySelectorAll('input[type="checkbox"]:checked');
+
+        if (checkedBoxes.length > 1) {
+          valid = false;
+          card.classList.add("invalid-card");
+
+          let messageBox = card.querySelector(".field-error-message");
+          if (!messageBox) {
+            messageBox = document.createElement("div");
+            messageBox.className = "field-error-message";
+            card.appendChild(messageBox);
+          }
+
+          messageBox.textContent = "Please select only one option.";
+        }
+      });
+
+      return valid;
+    }
+
+    function validateRequiredCheckboxGroups() {
+      let valid = true;
+
+      document.querySelectorAll('[data-required-group="true"]').forEach(card => {
+        if (card.classList.contains("hidden")) return;
+
+        // Q17, Q22, and Q27 are optional family-member gender fields.
+        // They must not be checked by this generic required-checkbox validator.
+        if (["17", "22", "27"].includes(card.dataset.qno)) {
+          return;
+        }
+
+        const checked = card.querySelectorAll('input[type="checkbox"]:checked').length > 0;
+        card.classList.toggle("invalid-card", !checked);
+
+        if (!checked) valid = false;
+      });
+
+      return valid;
+    }
+
+    function setCardError(field, message) {
+      const card = field.closest(".question-card");
+      if (!card) return;
+
+      card.classList.add("invalid-card");
+
+      let messageBox = card.querySelector(".field-error-message");
+      if (!messageBox) {
+        messageBox = document.createElement("div");
+        messageBox.className = "field-error-message";
+        card.appendChild(messageBox);
+      }
+
+      messageBox.textContent = message;
+    }
+
+    function clearCardError(field) {
+      const card = field.closest(".question-card");
+      if (!card) return;
+
+      card.classList.remove("invalid-card");
+
+      const messageBox = card.querySelector(".field-error-message");
+      if (messageBox) {
+        messageBox.textContent = "";
+      }
+    }
+
+    function isWholeNumber(value) {
+      return /^\d+$/.test(String(value).trim());
+    }
+
+    function isValidName(value) {
+      return /^[A-Za-z ]{2,}$/.test(String(value).trim());
+    }
+
+    function isValidTextOnly(value) {
+      return /^[A-Za-z .,'()/-]{2,}$/.test(String(value).trim());
+    }
+
+    function containsNumber(value) {
+      return /\d/.test(String(value || ""));
+    }
+
+    function isValidEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value).trim());
+    }
+
+    function isValidAge(value) {
+      if (!isWholeNumber(value)) return false;
+      const age = Number(value);
+      return age >= 0 && age <= 120;
+    }
+
+    function isValidNonNegativeDecimal(value) {
+      return /^\d+(\.\d+)?$/.test(String(value).trim());
+    }
+
+    function validateSpecificField(field) {
+      const id = field.id;
+      const value = String(field.value || "").trim();
+
+      if (["q1", "q11", "q16", "q21", "q26", "q53"].includes(id)) {
+        if (!isValidName(value)) {
+          return "Please enter only alphabets and spaces. Numbers are not allowed.";
+        }
+      }
+
+      if (["q6", "q7", "q8", "q9", "q10", "q32", "q49", "q50", "q56"].includes(id)) {
+        if (containsNumber(value)) {
+          return "Numbers are not allowed in this text field.";
+        }
+
+        if (!isValidTextOnly(value)) {
+          return "Please enter valid text only.";
+        }
+      }
+
+      if (id === "q4") {
+        if (!isValidEmail(value)) {
+          return "Please enter a valid email ID. Example: student@gmail.com";
+        }
+      }
+
+      if (id === "q3") {
+        if (!/^\d{12}$/.test(value)) {
+          return "Registration No must be exactly 12 digits.";
+        }
+      }
+
+      if (["q13", "q18", "q23", "q28", "q55"].includes(id)) {
+        if (!isValidAge(value)) {
+          return "Please enter a valid age between 0 and 120.";
+        }
+      }
+
+      if (id === "q38") {
+        if (!isValidNonNegativeDecimal(value)) {
+          return "Please enter land extent as a number. Example: 0, 1, 1.5.";
+        }
+      }
+
+      if (["q40", "q41", "q42", "q43"].includes(id)) {
+        if (!isWholeNumber(value)) {
+          return "Please enter a whole number. Use 0 if not applicable.";
+        }
+      }
+
+      if (id === "q63") {
+        if (!/^\d{10}$/.test(value)) {
+          return "Please enter a valid 10 digit mobile number.";
+        }
+      }
+
+      if (id === "q67") {
+        if (field.files && field.files.length > 0) {
+          const file = field.files[0];
+
+          if (!file.type || !file.type.startsWith("image/")) {
+            return "Please upload an image file only.";
+          }
+
+          if (file.size > 2*1024 * 1024) {
+            return "Please upload an image below 2 MB.";
+          }
+        }
+      }
+
+      return "";
+    }
+
+    function getCheckboxGroupValues(fieldName) {
+      return Array.from(form.querySelectorAll('input[type="checkbox"]'))
+        .filter(item => item.name === fieldName && item.checked)
+        .map(item => item.value);
+    }
+
+    function clearCheckboxCardError(qno) {
+      const card = document.querySelector('[data-qno="' + qno + '"]');
+      if (!card) return;
+
+      card.classList.remove("invalid-card");
+
+      const messageBox = card.querySelector(".field-error-message");
+      if (messageBox) {
+        messageBox.textContent = "";
+      }
+    }
+
+    function setCheckboxCardError(qno, message) {
+      const card = document.querySelector('[data-qno="' + qno + '"]');
+      if (!card) return;
+
+      card.classList.add("invalid-card");
+
+      let messageBox = card.querySelector(".field-error-message");
+      if (!messageBox) {
+        messageBox = document.createElement("div");
+        messageBox.className = "field-error-message";
+        card.appendChild(messageBox);
+      }
+
+      messageBox.textContent = message;
+    }
+
+    function validateOptionalFamilyMembers() {
+      let valid = true;
+
+      const members = [
+        {
+          label: "Person 2",
+          genderName: "17. Gender.",
+          genderQno: "17",
+          fields: [
+            { id: "q16", name: "Name" },
+            { id: "q18", name: "Age" },
+            { id: "q19", name: "Education" },
+            { id: "q20", name: "Profession/Occupation" }
+          ]
+        },
+        {
+          label: "Person 3",
+          genderName: "22. Gender..",
+          genderQno: "22",
+          fields: [
+            { id: "q21", name: "Name" },
+            { id: "q23", name: "Age" },
+            { id: "q24", name: "Education" },
+            { id: "q25", name: "Profession/Occupation" }
+          ]
+        },
+        {
+          label: "Person 4",
+          genderName: "27. Gender...",
+          genderQno: "27",
+          fields: [
+            { id: "q26", name: "Name" },
+            { id: "q28", name: "Age" },
+            { id: "q29", name: "Education" },
+            { id: "q30", name: "Profession/Occupation" }
+          ]
+        }
+      ];
+
+      members.forEach(member => {
+        const genderValues = getCheckboxGroupValues(member.genderName);
+        const selectedMaleFemale = genderValues.some(value => value === "Male" || value === "Female");
+
+        const fieldStates = member.fields.map(field => {
+          const element = document.getElementById(field.id);
+          return {
+            field,
+            element,
+            hasValue: element && String(element.value || "").trim().length > 0
+          };
+        });
+
+        const anyFieldFilled = fieldStates.some(item => item.hasValue);
+        const memberStarted = anyFieldFilled || selectedMaleFemale;
+
+        // Optional member fully blank is allowed.
+        if (!memberStarted) {
+          clearCheckboxCardError(member.genderQno);
+          fieldStates.forEach(item => {
+            if (item.element) clearCardError(item.element);
+          });
+          return;
+        }
+
+        // If optional member section is started, gender must be selected.
+        if (!selectedMaleFemale) {
+          valid = false;
+          setCheckboxCardError(member.genderQno, member.label + ": Please select Male or Female, or keep the full member section blank.");
+        } else {
+          clearCheckboxCardError(member.genderQno);
+        }
+
+        // If Male/Female or any detail is entered, complete all details for that person.
+        fieldStates.forEach(item => {
+          if (!item.element) return;
+
+          if (!item.hasValue) {
+            valid = false;
+            setCardError(item.element, member.label + " details are incomplete. Please enter " + item.field.name + ".");
+            return;
+          }
+
+          const specificError = validateSpecificField(item.element);
+          if (specificError) {
+            valid = false;
+            setCardError(item.element, specificError);
+          } else {
+            clearCardError(item.element);
+          }
+        });
+      });
+
+      return valid;
+    }
+
+    function validateProblemDropdowns() {
+      let valid = true;
+      const problemFields = [
+        document.getElementById("q64"),
+        document.getElementById("q65"),
+        document.getElementById("q66")
+      ].filter(Boolean);
+
+      const selectedValues = {};
+
+      problemFields.forEach(field => {
+        const value = String(field.value || "").trim();
+
+        if (!value) {
+          clearCardError(field);
+          return;
+        }
+
+        if (selectedValues[value]) {
+          valid = false;
+          setCardError(field, "Problem 1, Problem 2, and Problem 3 must be different. Please select another problem.");
+          setCardError(selectedValues[value], "Problem 1, Problem 2, and Problem 3 must be different. Please select another problem.");
+        } else {
+          selectedValues[value] = field;
+          const card = field.closest(".question-card");
+          if (card && card.classList.contains("invalid-card")) {
+            const messageBox = card.querySelector(".field-error-message");
+            if (messageBox && messageBox.textContent.includes("must be different")) {
+              clearCardError(field);
+            }
+          }
+        }
+      });
+
+      return valid;
+    }
+
+
+    function validateLandscapeImageFile(file) {
+      return new Promise((resolve) => {
+        if (!file || !file.type || !file.type.startsWith("image/")) {
+          resolve(false);
+          return;
+        }
+
+        const image = new Image();
+        const objectUrl = URL.createObjectURL(file);
+
+        image.onload = function() {
+          const isLandscape = image.width > image.height;
+          URL.revokeObjectURL(objectUrl);
+          resolve(isLandscape);
+        };
+
+        image.onerror = function() {
+          URL.revokeObjectURL(objectUrl);
+          resolve(false);
+        };
+
+        image.src = objectUrl;
+      });
+    }
+
+    async function validateSurveyImageRules() {
+      const fileInput = document.getElementById("q67");
+      const gpsConfirm = document.getElementById("q67GpsConfirm");
+
+      if (!fileInput) {
+        return true;
+      }
+
+      if (!fileInput.files || fileInput.files.length === 0) {
+        setCardError(fileInput, "Please upload the survey image.");
+        return false;
+      }
+
+      const file = fileInput.files[0];
+
+      if (!file.type || !file.type.startsWith("image/")) {
+        setCardError(fileInput, "Please upload an image file only.");
+        return false;
+      }
+
+      if (file.size > 2 * 1024 * 1024) {
+        setCardError(fileInput, "Please upload an image below 2 MB.");
+        return false;
+      }
+
+      if (!gpsConfirm || !gpsConfirm.checked) {
+        setCardError(fileInput, "Please confirm that the uploaded image is a GPS Map Camera photo taken in landscape mode.");
+        return false;
+      }
+
+      const isLandscape = await validateLandscapeImageFile(file);
+      if (!isLandscape) {
+        setCardError(fileInput, "Portrait image is not allowed. Please upload a landscape GPS Map Camera photo.");
+        return false;
+      }
+
+      clearCardError(fileInput);
+      return true;
+    }
+
+    function validateRequiredStandardFields() {
+      let valid = true;
+
+      form.querySelectorAll("input[required], select[required], textarea[required]").forEach(field => {
+        const card = field.closest(".question-card");
+        if (card && card.classList.contains("hidden")) return;
+
+        if (field.type === "checkbox") return;
+
+        const emptyFile = field.type === "file" && field.files.length === 0;
+        const emptyText = field.type !== "file" && !String(field.value || "").trim();
+
+        if (emptyFile || emptyText) {
+          valid = false;
+          setCardError(field, "This question is required.");
+          return;
+        }
+
+        const specificError = validateSpecificField(field);
+
+        if (specificError) {
+          valid = false;
+          setCardError(field, specificError);
+        } else {
+          clearCardError(field);
+        }
+      });
+
+      return valid;
+    }
+
+    function collectFormData() {
+      const data = {};
+      const elements = Array.from(form.elements).filter(el => el.name);
+
+      elements.forEach(el => {
+        const card = el.closest(".question-card");
+        if (card && card.classList.contains("hidden")) return;
+
+        if (el.type === "checkbox") {
+          if (!el.checked) return;
+          if (data[el.name]) {
+            data[el.name] += "; " + el.value;
+          } else {
+            data[el.name] = el.value;
+          }
+          return;
+        }
+
+        if (el.type === "file") {
+          const names = Array.from(el.files).map(file => file.name).join("; ");
+          data[el.name] = names;
+          return;
+        }
+
+        data[el.name] = el.value;
+      });
+
+      data["Submission timestamp"] = new Date().toLocaleString();
+      return data;
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function collectSubmissionPackage() {
+      const data = collectFormData();
+      const fileInput = document.getElementById("q67");
+      let file = null;
+
+      if (fileInput && fileInput.files && fileInput.files.length > 0) {
+        const selectedFile = fileInput.files[0];
+
+        file = {
+          fieldName: "67. Upload survey image",
+          fileName: selectedFile.name,
+          mimeType: selectedFile.type || "application/octet-stream",
+          base64: await fileToBase64(selectedFile)
+        };
+
+        data["67. Upload survey image"] = selectedFile.name;
+      }
+
+      return { data, file };
+    }
+
+    async function sendToGoogleDriveAndSheet(submissionPackage) {
+  if (!WEB_APP_URL || WEB_APP_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE")) {
+    return { skipped: true };
+  }
+
+  await fetch(WEB_APP_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(submissionPackage)
+  });
+
+  return { sent: true };
+}
+
+    function escapeHTML(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function jsonpRequest(params, timeoutMs = 15000) {
+      return new Promise((resolve, reject) => {
+       if (!WEB_APP_URL || WEB_APP_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE")) {
+  reject(new Error("Web App URL is not configured."));
+  return;
+}
+
+        const callbackName = "__sesCallback_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+        const searchParams = new URLSearchParams({
+          ...params,
+          callback: callbackName
+        });
+
+        const script = document.createElement("script");
+        const separator = WEB_APP_URL.includes("?") ? "&" : "?";
+        script.src = WEB_APP_URL + separator + searchParams.toString();
+
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error("Progress lookup timed out."));
+        }, timeoutMs);
+
+        function cleanup() {
+          clearTimeout(timer);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try {
+            delete window[callbackName];
+          } catch (error) {
+            window[callbackName] = undefined;
+          }
+        }
+
+        window[callbackName] = function(response) {
+          cleanup();
+          resolve(response || {});
+        };
+
+        script.onerror = function() {
+          cleanup();
+          reject(new Error("Unable to load progress data."));
+        };
+
+        document.body.appendChild(script);
+      });
+    }
+
+    function showProgressLoading() {
+      if (!progressPanel) return;
+
+      progressPanel.style.display = "block";
+      progressReportNo.textContent = "...";
+      progressCompleted.textContent = "...";
+      progressPending.textContent = "...";
+      progressNote.textContent = "Checking your submitted survey progress...";
+
+      if (progressBarFill) progressBarFill.style.width = "0%";
+      if (progressSmallText) progressSmallText.textContent = "Checking progress...";
+      if (progressPercent) progressPercent.textContent = "...";
+    }
+
+    function updateProgressUI(progressData) {
+      if (!progressPanel) return;
+
+      const completed = Number(progressData.completed || 0);
+      const pending = Math.max(50 - completed, 0);
+      const latestReportNo = progressData.latestReportNo || progressData.surveyReportNo || completed || "-";
+      const percent = Math.min(Math.round((completed / 50) * 100), 100);
+
+      progressPanel.style.display = "block";
+      progressReportNo.textContent = latestReportNo;
+      progressCompleted.textContent = completed + " / 50";
+      progressPending.textContent = pending;
+
+      progressNote.textContent = completed >= 50
+        ? "All 50 surveys completed for Socio Economic Survey 2026"
+        : pending + " more surveys remaining to finish Socio Economic Survey 2026";
+
+      if (progressBarFill) {
+        progressBarFill.style.width = percent + "%";
+      }
+
+      if (progressSmallText) {
+        progressSmallText.textContent = completed + " of 50 surveys done";
+      }
+
+      if (progressPercent) {
+        progressPercent.textContent = percent + "%";
+      }
+    }
+
+    function showProgressUnavailable(message) {
+      if (!progressPanel) return;
+
+      progressPanel.style.display = "block";
+      progressReportNo.textContent = "-";
+      progressCompleted.textContent = "-";
+      progressPending.textContent = "-";
+      progressNote.textContent = message || "Progress report is not available right now. Please try again later.";
+
+      if (progressBarFill) progressBarFill.style.width = "0%";
+      if (progressSmallText) progressSmallText.textContent = "Progress unavailable";
+      if (progressPercent) progressPercent.textContent = "-";
+    }
+
+    async function refreshStudentProgress(registrationNo, emailId) {
+      try {
+        const response = await jsonpRequest({
+          action: "studentProgress",
+          registrationNo: registrationNo,
+          emailId: emailId
+        });
+
+        if (response.status !== "success") {
+          showProgressUnavailable(response.message || "Progress report is not available right now.");
+          return null;
+        }
+
+        updateProgressUI(response);
+        return response;
+      } catch (error) {
+        showProgressUnavailable("Progress report needs the Apps Script lookup endpoint. Submission is still saved.");
+        return null;
+      }
+    }
+
+    function renderSurveyList(data) {
+      const surveys = Array.isArray(data.surveys) ? data.surveys : [];
+      const completed = Number(data.completed || surveys.length || 0);
+      const pending = Math.max(50 - completed, 0);
+
+      surveyListSummary.textContent =
+        "Completed: " + completed + " / 50 | Pending: " + pending;
+
+      surveyListBody.innerHTML = "";
+
+      if (surveys.length === 0) {
+        surveyTableWrap.innerHTML = '<div class="survey-list-empty">No submitted surveys found for this Registration No and Email ID.</div>';
+        return;
+      }
+
+      surveys.forEach(item => {
+        const tr = document.createElement("tr");
+
+        const reportUrl = item.reportUrl || item.pdfUrl || "";
+        const reportLink = reportUrl
+          ? '<a href="' + escapeHTML(reportUrl) + '" target="_blank" rel="noopener noreferrer">View PDF</a>'
+          : "-";
+
+        tr.innerHTML =
+          "<td>" + escapeHTML(item.reportNo || item.surveyReportNo || "") + "</td>" +
+          "<td>" + escapeHTML(item.familyName || item.person1Name || "") + "</td>" +
+          "<td>" + escapeHTML(item.village || item.habitat || "") + "</td>" +
+          "<td>" + escapeHTML(item.houseNo || "") + "</td>" +
+          "<td>" + escapeHTML(item.timestamp || "") + "</td>" +
+          "<td>" + reportLink + "</td>";
+
+        surveyListBody.appendChild(tr);
+      });
+    }
+async function printFinalSurveyReportManual() {
+  let registrationNo = prompt("Enter your 12 digit Registration No");
+
+  if (!registrationNo) {
+    return;
+  }
+
+  registrationNo = registrationNo.trim();
+
+  if (!/^\d{12}$/.test(registrationNo)) {
+    alert("Please enter a valid 12 digit Registration No.");
+    return;
+  }
+
+  let emailId = prompt("Enter your registered Email ID");
+
+  if (!emailId) {
+    return;
+  }
+
+  emailId = emailId.trim().toLowerCase();
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailId)) {
+    alert("Please enter a valid Email ID.");
+    return;
+  }
+
+  const printButton = document.querySelector(".print-report-top-button");
+  const originalText = printButton ? printButton.textContent : "Print Survey Report";
+
+  if (printButton) {
+    printButton.disabled = true;
+    printButton.textContent = "Generating...";
+  }
+
+  try {
+    const response = await jsonpRequest({
+      action: "studentFinalReport",
+      registrationNo: registrationNo,
+      emailId: emailId
+    }, 180000);
+
+    if (response.status !== "success") {
+      alert(response.message || "Final survey report can be generated only after completing 50 surveys.");
+      return;
+    }
+
+    if (response.pdfUrl) {
+      window.open(response.pdfUrl, "_blank");
+    } else {
+      alert("Final report generated, but PDF link was not received.");
+    }
+
+  } catch (error) {
+  alert("Unable to generate final survey report right now. Technical reason: " + error.message);
+  console.log(error);
+} finally {
+    if (printButton) {
+      printButton.disabled = false;
+      printButton.textContent = originalText;
+    }
+  }
+}
+    async function openSurveyListFromLastSubmission() {
+      let registrationNo = lastSubmittedRegistrationNo;
+      let emailId = lastSubmittedEmail;
+
+      if (!registrationNo) {
+        registrationNo = prompt("Enter your 12 digit Registration No") || "";
+      }
+
+      if (!emailId) {
+        emailId = prompt("Enter your email ID") || "";
+      }
+
+      registrationNo = registrationNo.trim();
+      emailId = emailId.trim();
+
+      if (!registrationNo || !emailId) {
+        alert("Registration No and Email ID are required to check submitted surveys.");
+        return;
+      }
+
+      if (surveyListModal) {
+        surveyListModal.classList.add("show");
+      }
+
+      if (surveyTableWrap && !surveyTableWrap.querySelector("table")) {
+        surveyTableWrap.innerHTML =
+          '<table class="survey-table"><thead><tr><th>Report No</th><th>Family Surveyed</th><th>Village</th><th>House No</th><th>Submitted On</th><th>PDF Report</th></tr></thead><tbody id="surveyListBody"></tbody></table>';
+      }
+
+      surveyListSummary.textContent = "Loading your submitted surveys...";
+      const currentBody = document.getElementById("surveyListBody");
+      if (currentBody) currentBody.innerHTML = "";
+
+      try {
+        const response = await jsonpRequest({
+          action: "studentProgress",
+          registrationNo: registrationNo,
+          emailId: emailId
+        });
+
+        if (response.status !== "success") {
+          surveyListSummary.textContent = response.message || "Unable to fetch submitted surveys right now.";
+          return;
+        }
+
+        renderSurveyList(response);
+      } catch (error) {
+        surveyListSummary.textContent = "Survey list needs the Apps Script lookup endpoint. Please update Code.gs.";
+      }
+    }
+
+    function closeSurveyList() {
+      if (surveyListModal) {
+        surveyListModal.classList.remove("show");
+      }
+    }
+
+    function startAnotherSurvey() {
+      successBox.style.display = "none";
+
+      if (successModal) {
+        successModal.classList.remove("show");
+      }
+
+      form.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    const textOnlyFieldIds = ["q1", "q6", "q7", "q8", "q9", "q10", "q11", "q16", "q21", "q26", "q32", "q49", "q50", "q53", "q56"];
+    const digitOnlyFieldIds = ["q3", "q13", "q18", "q23", "q28", "q40", "q41", "q42", "q43", "q55", "q63"];
+
+    function filterInvalidCharacters(field) {
+      if (!field || !field.id) return;
+
+      const originalValue = field.value;
+      let cleanedValue = originalValue;
+
+      if (textOnlyFieldIds.includes(field.id)) {
+        cleanedValue = originalValue.replace(/[^A-Za-z .,'()/-]/g, "");
+      }
+
+      if (digitOnlyFieldIds.includes(field.id)) {
+        cleanedValue = originalValue.replace(/\D/g, "");
+      }
+
+      if (field.id === "q3") {
+        cleanedValue = cleanedValue.slice(0, 12);
+      }
+
+      if (field.id === "q63") {
+        cleanedValue = cleanedValue.slice(0, 10);
+      }
+
+      if (field.id === "q38") {
+        cleanedValue = originalValue
+          .replace(/[^0-9.]/g, "")
+          .replace(/(\..*)\./g, "$1");
+      }
+
+      if (field.value !== cleanedValue) {
+        field.value = cleanedValue;
+      }
+    }
+
+    form.addEventListener("input", function(event) {
+      const field = event.target;
+      if (!field || !field.id) return;
+
+      filterInvalidCharacters(field);
+
+      const card = field.closest(".question-card");
+      if (!card || card.classList.contains("hidden")) return;
+
+      if (field.required && field.type !== "checkbox") {
+        const valuePresent = field.type === "file"
+          ? field.files.length > 0
+          : String(field.value || "").trim().length > 0;
+
+        if (!valuePresent) {
+          setCardError(field, "This question is required.");
+          return;
+        }
+
+        const specificError = validateSpecificField(field);
+        if (specificError) {
+          setCardError(field, specificError);
+        } else {
+          clearCardError(field);
+        }
+      }
+
+      if (["q16", "q18", "q19", "q20", "q21", "q23", "q24", "q25", "q26", "q28", "q29", "q30"].includes(field.id)) {
+        validateOptionalFamilyMembers();
+      }
+    });
+
+    function manageSingleChoiceCheckboxSelection(field) {
+      const card = field.closest(".question-card");
+      if (!card || field.type !== "checkbox" || !field.checked) return;
+
+      const singleChoiceQuestionNumbers = [
+        "12", "17", "22", "27", "33", "37", "44", "46", "47", "51", "54", "57", "58", "59", "60"
+      ];
+
+      if (!singleChoiceQuestionNumbers.includes(card.dataset.qno)) return;
+
+      const checkboxes = Array.from(card.querySelectorAll('input[type="checkbox"]'));
+      checkboxes.filter(item => item !== field).forEach(item => item.checked = false);
+    }
+
+    function manageOptionalGenderCheckboxSelection(field) {
+      const card = field.closest(".question-card");
+      if (!card || !["17", "22", "27"].includes(card.dataset.qno)) return;
+
+      if ((field.value === "Male" || field.value === "Female") && field.checked) {
+        const checkboxes = Array.from(card.querySelectorAll('input[type="checkbox"]'));
+        checkboxes
+          .filter(item => item !== field && (item.value === "Male" || item.value === "Female"))
+          .forEach(item => item.checked = false);
+      }
+    }
+
+    form.addEventListener("change", function(event) {
+      const field = event.target;
+      if (!field) return;
+    if (field.id === "q67GpsConfirm" && field.checked) {
+  const submitRow = document.querySelector(".submit-row");
+
+  if (submitRow) {
+    setTimeout(() => {
+      submitRow.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }, 250);
+  }
+}
+      handleSingleChoiceCheckbox(field);
+
+      if (typeof manageOptionalGenderCheckboxSelection === "function") {
+        manageOptionalGenderCheckboxSelection(field);
+      }
+
+      if (!field.id) {
+        const changedCard = field.closest(".question-card");
+
+        if (changedCard && ["17", "22", "27"].includes(changedCard.dataset.qno)) {
+          validateOptionalFamilyMembers();
+        }
+
+        return;
+      }
+
+      filterInvalidCharacters(field);
+
+      const card = field.closest(".question-card");
+      if (!card || card.classList.contains("hidden")) return;
+
+      if (field.required && field.type !== "checkbox") {
+        const specificError = validateSpecificField(field);
+        if (specificError) {
+          setCardError(field, specificError);
+        } else {
+          clearCardError(field);
+        }
+      }
+
+      if (["q64", "q65", "q66"].includes(field.id)) {
+        validateProblemDropdowns();
+      }
+
+      if (["q16", "q18", "q19", "q20", "q21", "q23", "q24", "q25", "q26", "q28", "q29", "q30"].includes(field.id)) {
+        validateOptionalFamilyMembers();
+      }
+
+      const changedCard = field.closest(".question-card");
+      if (changedCard && ["17", "22", "27"].includes(changedCard.dataset.qno)) {
+        validateOptionalFamilyMembers();
+      }
+    });
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const validStandard = validateRequiredStandardFields();
+      const validCheckboxes = validateRequiredCheckboxGroups();
+      const validSingleChoiceCheckboxes = validateSingleChoiceCheckboxes();
+      const validProblemDropdowns = validateProblemDropdowns();
+      const validOptionalFamilyMembers = validateOptionalFamilyMembers();
+      const validSurveyImageRules = await validateSurveyImageRules();
+
+      if (!validStandard || !validCheckboxes || !validSingleChoiceCheckboxes || !validProblemDropdowns || !validOptionalFamilyMembers || !validSurveyImageRules) {
+        const firstInvalid = document.querySelector(".invalid-card");
+        if (firstInvalid) firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const submitButton = form.querySelector('button[type="submit"]');
+      const originalButtonText = submitButton ? submitButton.textContent : "Submit";
+
+      try {
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.textContent = "Submitting...";
+        }
+
+        const submissionPackage = await collectSubmissionPackage();
+
+        const responses = getSavedResponses();
+        responses.push(submissionPackage.data);
+        saveResponses(responses);
+
+        await sendToGoogleDriveAndSheet(submissionPackage);
+
+        const personOneName = submissionPackage.data["11. Name of the Person 1"] || "this";
+        const safePersonOneName = escapeHTML(personOneName);
+
+        lastSubmittedRegistrationNo = submissionPackage.data["3. Registration No"] || "";
+        lastSubmittedEmail = submissionPackage.data["4. email id"] || "";
+
+        if (successModalMessage) {
+          successModalMessage.innerHTML =
+            "Socioeconomic survey of <strong>" +
+            safePersonOneName +
+            "</strong> family completed and recorded.";
+        }
+
+        showProgressLoading();
+
+        if (successModal) {
+          successModal.classList.add("show");
+        }
+
+        setTimeout(() => {
+          refreshStudentProgress(lastSubmittedRegistrationNo, lastSubmittedEmail);
+        }, 2500);
+
+        successBox.style.display = "none";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        keepSuccessMessageAfterReset = true;
+        form.reset();
+
+        setHandicappedVisibility();
+      } catch (error) {
+        alert("The response was saved in this browser, but online submission failed. Please check the Apps Script Web App URL and internet connection.");
+        console.error(error);
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = originalButtonText;
+        }
+      }
+    });
+
+    form.addEventListener("reset", function() {
+      setTimeout(() => {
+        document.querySelectorAll(".invalid-card").forEach(card => card.classList.remove("invalid-card"));
+        document.querySelectorAll(".field-error-message").forEach(messageBox => messageBox.textContent = "");
+
+        if (keepSuccessMessageAfterReset) {
+          keepSuccessMessageAfterReset = false;
+        } else {
+          successBox.style.display = "none";
+        }
+
+        setHandicappedVisibility();
+      }, 0);
+    });
+
+    function escapeCSV(value) {
+      if (value === null || value === undefined) return '""';
+      return '"' + String(value).replaceAll('"', '""') + '"';
+    }
+
+    function downloadCSV() {
+      const responses = getSavedResponses();
+      if (responses.length === 0) {
+        alert("No saved responses found.");
+        return;
+      }
+
+      const headers = Array.from(responses.reduce((set, item) => {
+        Object.keys(item).forEach(key => set.add(key));
+        return set;
+      }, new Set()));
+
+      const rows = [headers.map(escapeCSV).join(",")];
+      responses.forEach(item => {
+        rows.push(headers.map(header => escapeCSV(item[header] || "")).join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Socio_Economic_Survey_2026_Responses.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function clearSavedResponses() {
+      if (!confirm("Delete all saved responses from this browser?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      updateRecordCount();
+      successBox.style.display = "none";
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape" && surveyListModal && surveyListModal.classList.contains("show")) {
+        closeSurveyList();
+        return;
+      }
+
+      if (event.key === "Escape" && successModal && successModal.classList.contains("show")) {
+        startAnotherSurvey();
+      }
+    });
+
+    updateRecordCount();
+  </script>
+</body>
+</html>
